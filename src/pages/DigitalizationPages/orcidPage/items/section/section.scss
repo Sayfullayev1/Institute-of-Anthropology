@@ -4,6 +4,14 @@
     flex-direction: column;
     gap: 36px;
 
+    &__message {
+        margin: 0;
+        padding: 40px 0;
+        font-size: 16px;
+        color: #666;
+        text-align: center;
+    }
+
     &__dept {
         &__title {
             font-size: 20px;
@@ -40,6 +48,17 @@
                 font-size: 14px;
                 font-weight: 600;
                 color: #222;
+
+                // Имя с прикреплённой личной страницей. Цветом, а не только
+                // при наведении — иначе на телефоне не видно, что это ссылка.
+                &--link {
+                    color: #0f6dc4;
+                    text-decoration: none;
+
+                    &:hover {
+                        text-decoration: underline;
+                    }
+                }
             }
 
             &__orcid {
