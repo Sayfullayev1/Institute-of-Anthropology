@@ -674,6 +674,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://anthropology.uz/institutional" />
   </url>
   <url>
+    <loc>https://anthropology.uz/anti-corruption</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anthropology.uz/anti-corruption" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://anthropology.uz/uz/anti-corruption" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anthropology.uz/anti-corruption" />
+  </url>
+  <url>
+    <loc>https://anthropology.uz/uz/anti-corruption</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anthropology.uz/anti-corruption" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://anthropology.uz/uz/anti-corruption" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anthropology.uz/anti-corruption" />
+  </url>
+  <url>
     <loc>https://anthropology.uz/directory</loc>
     <lastmod>2026-09-04</lastmod>
     <changefreq>weekly</changefreq>

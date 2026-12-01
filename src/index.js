@@ -85,6 +85,7 @@ import NationalEventsPage from './pages/CommunicationPages/nationalEventsPage/Na
 import SocialMediaPage from './pages/CommunicationPages/socialMediaPage/SocialMediaPage';
 import ExpertisePage from './pages/CommunicationPages/expertisePage/ExpertisePage';
 import InstitutionalPage from './pages/CommunicationPages/institutionalPage/InstitutionalPage';
+import AntiCorruptionPage from './pages/CommunicationPages/antiCorruptionPage/AntiCorruptionPage';
 
 
 
@@ -210,6 +211,7 @@ root.render(
               <Route path="/:lang?/social-media" element={<SocialMediaPage />} />
               <Route path="/:lang?/expertise" element={<ExpertisePage />} />
               <Route path="/:lang?/institutional" element={<InstitutionalPage />} />
+              <Route path="/:lang?/anti-corruption" element={<AntiCorruptionPage />} />
 
 
               {/* Digitalization Pages */}

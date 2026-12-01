@@ -1,0 +1,189 @@
+.section {
+  padding: 28px 0 44px;
+  font-family: "Roboto", Arial, sans-serif;
+  color: #2b2b2b;
+}
+
+// --- Кампания: плакат и призыв ---
+
+.campaign {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.campaign__poster {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+.campaign__body {
+  min-width: 0;
+}
+
+.campaign__label {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: #666;
+}
+
+.campaign__title {
+  margin: 0 0 18px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.campaign__slogan {
+  margin: 0 0 18px;
+  padding-left: 16px;
+  border-left: 3px solid #1e90ff;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.campaign__text {
+  margin: 0 0 20px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #444;
+}
+
+.call {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 28px 14px 22px;
+  border-radius: 8px;
+  background: #170c8c;
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: #2416b5;
+  }
+}
+
+.call__icon {
+  font-size: 26px;
+}
+
+.call__label,
+.call__number {
+  display: block;
+}
+
+.call__label {
+  font-size: 14px;
+}
+
+.call__number {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+// --- Контакты Академии наук ---
+
+.contactsTitle {
+  display: inline-block;
+  margin: 40px 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #1e90ff;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.contacts {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact {
+  display: flex;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid #e2e6ec;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.contact__icon {
+  flex-shrink: 0;
+  width: 24px;
+  margin-top: 2px;
+  font-size: 20px;
+  text-align: center;
+  color: #1e90ff;
+}
+
+// Подписи разной длины: значение прижато к низу, чтобы в одном ряду
+// телефоны и почта стояли на одной линии.
+.contact__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.contact__label {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #555;
+}
+
+.contact__value {
+  font-size: 18px;
+  font-weight: 600;
+  color: #0f6dc4;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+@media (min-width: 800px) {
+  .section {
+    padding: 40px 0 60px;
+  }
+
+  .campaign {
+    flex-direction: row;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .campaign__poster {
+    flex: 0 0 40%;
+    width: 40%;
+    margin: 0;
+  }
+
+  .campaign__body {
+    flex: 1;
+  }
+
+  .campaign__title {
+    font-size: 32px;
+  }
+
+  .contacts {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+}
