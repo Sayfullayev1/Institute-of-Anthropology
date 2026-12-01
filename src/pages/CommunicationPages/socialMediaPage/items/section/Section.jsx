@@ -43,6 +43,16 @@ export default function Section() {
                 <i className="fa-brands fa-facebook" />
                 <span>Facebook</span>
             </a>
+
+            <a
+                className="social-media-page__section__instagram"
+                href="https://www.instagram.com/iauas2019/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <i className="fa-brands fa-instagram" />
+                <span>Instagram</span>
+            </a>
         </section>
     );
 }
