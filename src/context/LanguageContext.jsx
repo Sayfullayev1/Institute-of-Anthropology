@@ -46,7 +46,7 @@ export const LanguageProvider = ({ children }) => {
         let newPath;
 
         if (newLang === 'uz') {
-            newPath = currentPath.startsWith('/uz') ? currentPath : `/uz${currentPath}`;
+            newPath = getLangFromPath(currentPath) === 'uz' ? currentPath : `/uz${currentPath}`;
         } else {
             newPath = currentPath.replace(/^\/uz(\/|$)/, '/');
         }

@@ -9,14 +9,15 @@ import StatCounterWidget from '@/components/statCounterWidget/StatCounterWidget'
 // Xuddi Category.jsx'dagi kabi — en'da prefiks yo'q, uz'da /uz qo'shiladi.
 function localizeLink(path, language) {
   if (!path || language !== 'uz') return path;
-  return path.startsWith('/uz') ? path : `/uz${path}`;
+  return /^\/uz(\/|$)/.test(path) ? path : `/uz${path}`;
 }
 
 // HAVOLALAR — saytning o'zidagi haqiqiy, qiziqarli sahifalarga havolalar
 // (vaqtincha tanlov, keyinchalik yangilanishi mumkin).
 const FOOTER_LINKS = [
   { link: '/council-for-conferral-of-academic-degrees', text: { uz: 'Ixtisoslashgan kengash', en: 'Specialized Council' } },
-  { link: '/journal', text: { uz: 'Jurnal', en: 'Journal' } },
+  { link: '/uzbek-anthropological-journal', text: { uz: 'Uzbek Anthropological Journal', en: 'Uzbek Anthropological Journal' } },
+  { link: '/history-of-material-culture-of-uzbekistan', text: { uz: 'O‘zbekiston moddiy madaniyati tarixi', en: 'The History of Material Culture of Uzbekistan' } },
   { link: '/monographs', text: { uz: 'Monografiyalar', en: 'Monographs' } },
   { link: '/orcid', text: { uz: 'ORCID', en: 'ORCID' } },
   { link: '/international-projects', text: { uz: 'Xalqaro loyihalar', en: 'International Projects' } },

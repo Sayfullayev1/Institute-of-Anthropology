@@ -110,10 +110,26 @@
       },
       {
         "Name": {
-          "uz": "Jurnal",
-          "en": "Journal"
+          "uz": "Jurnallar",
+          "en": "Journals"
         },
-        "link": "/journal"
+        "link": "",
+        "items": [
+          {
+            "Name": {
+              "uz": "Uzbek Anthropological Journal",
+              "en": "Uzbek Anthropological Journal"
+            },
+            "link": "/uzbek-anthropological-journal"
+          },
+          {
+            "Name": {
+              "uz": "O‘zbekiston moddiy madaniyati tarixi",
+              "en": "The History of Material Culture of Uzbekistan"
+            },
+            "link": "/history-of-material-culture-of-uzbekistan"
+          }
+        ]
       },
       {
         "Name": {

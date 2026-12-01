@@ -2,7 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import DashboardLayout from './layouts/dashboardLayout/DashboardLayout';
 
 import { HelmetProvider } from 'react-helmet-async';
@@ -29,6 +29,7 @@ import MissionPage from './pages/HomePages/missionPage/MissionPage';
 import AdministrationPage from './pages/HomePages/administrationPage/AdministrationPage'
 import AdministrationDetailPage from './pages/HomePages/administrationDetailPage/AdministrationDetailPage';
 import JournalPage from './pages/HomePages/journalPage/JournalPage';
+import { JOURNALS } from './pages/HomePages/journalPage/journals';
 import JournalIssueDetailPage from './pages/HomePages/journalIssueDetailPage/JournalIssueDetailPage';
 import ContactsPage from './pages/HomePages/contactsPage/ContactsPage';
 
@@ -143,7 +144,13 @@ root.render(
               <Route path="/:lang?/mission" element={<MissionPage />} />
               <Route path="/:lang?/administration" element={<AdministrationPage/>} />
               <Route path="/:lang?/administration/:slug" element={<AdministrationDetailPage/>} />
-              <Route path='/:lang?/journal' element={<JournalPage />} />
+              {/* key — по той же причине, что у "Yangiliklar" ниже: иначе при переходе
+                  между журналами осталась бы открытой вкладка другого журнала. */}
+              <Route path={`/:lang?${JOURNALS.anthropological.path}`} element={<JournalPage key="anthropological" journal={JOURNALS.anthropological} />} />
+              <Route path={`/:lang?${JOURNALS.materialCulture.path}`} element={<JournalPage key="materialCulture" journal={JOURNALS.materialCulture} />} />
+              {/* Раньше оба журнала были на /journal — старые ссылки ведут на первый.
+                  ".." + relative="path" заменяет только конец адреса, язык остаётся. */}
+              <Route path='/:lang?/journal' element={<Navigate to={`..${JOURNALS.anthropological.path}`} relative="path" replace />} />
               <Route path="/:lang?/contacts" element={<ContactsPage />} />
 
                 {/* News Page */}

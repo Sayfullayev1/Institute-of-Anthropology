@@ -1,385 +1,348 @@
-.container {
-  max-width: 1300px;
-  margin: 0 auto;
-  padding: 20px 0;
-}
-
-.journalsGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 30px;
-}
-
-.divider {
-  display: none;
-}
-
-.journalCard {
+// Страница одного журнала: обложка и вкладки слева, содержимое справа. На
+// телефоне всё идёт одной колонкой.
+.journal {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  min-width: 0;
-}
-
-.journalCard__titleWrap {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-
-.journalCard__titleLine {
-  flex: 1;
-  height: 1px;
-  background: #1e90ff;
-  min-width: 16px;
-}
-
-.journalCard__title {
-  font-size: 17px;
-  font-weight: 600;
+  gap: 32px;
+  padding: 28px 0 48px;
   color: #2b2b2b;
-  margin: 0;
-  text-align: center;
-  overflow-wrap: break-word;
+}
+
+// --- Обложка и вкладки ---
+
+.side {
   min-width: 0;
 }
 
-.journalCard__body {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  min-width: 0;
-}
-
-.journalCard__side {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  width: 100%;
-  min-width: 0;
-}
-
-.journalCard__image {
+.cover {
+  display: block;
   width: 100%;
   max-width: 220px;
-  flex-shrink: 0;
-
-  img {
-    width: 100%;
-    display: block;
-    border: 1px solid #e0e0e0;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-  }
-}
-
-.journalCard__imagePlaceholder {
-  width: 100%;
-  max-width: 220px;
-  aspect-ratio: 3 / 4;
-  background: #f0f0f0;
+  height: auto;
+  margin: 0 auto 24px;
   border: 1px solid #e0e0e0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
 }
 
-.journalCard__tabs {
+.tabs {
   display: flex;
   flex-direction: column;
-  max-width: 220px;
 }
 
-.journalCard__tab {
-  text-align: left;
-  padding: 12px 14px;
-  background: #f7f7f7;
-  border: 1px solid #e8e8e8;
+.tab {
+  padding: 14px 16px;
+  background: #f7f8fa;
+  border: 1px solid #e2e6ec;
   border-bottom: none;
-  font-size: 14px;
   font-family: inherit;
+  font-size: 15px;
+  text-align: left;
   color: #333;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
 
+  &:first-child {
+    border-radius: 6px 6px 0 0;
+  }
+
   &:last-child {
-    border-bottom: 1px solid #e8e8e8;
+    border-bottom: 1px solid #e2e6ec;
+    border-radius: 0 0 6px 6px;
   }
 
   &:hover {
-    background: #f4ead0;
+    background: #eef6fe;
   }
 }
 
-.journalCard__tabActive {
+.tabActive,
+.tabActive:hover {
   background: #dceefe;
-  color: #0f6dc4;
   font-weight: 600;
-  border-color: #a8d4ff;
-
-  &:hover {
-    background: #dceefe;
-  }
+  color: #0f6dc4;
 }
 
-.journalCard__content {
+// --- Содержимое ---
+
+.content {
   flex: 1;
   min-width: 0;
 }
 
-.journalCard__subheading {
-  font-size: 16px;
-  font-weight: 700;
-  color: #1a1a1a;
-  margin: 0 0 10px;
-  padding-bottom: 6px;
-  border-bottom: 2px solid #1e90ff;
+.heading {
   display: inline-block;
+  margin: 0 0 20px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #1e90ff;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
-.journalCard__desc {
-  font-size: 15px;
-  line-height: 1.6;
-  color: #555;
-  text-align: justify;
-  margin: 0 0 16px;
+.description {
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #444;
 }
 
-.journalCard__meta {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 16px;
+.facts {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 28px;
+}
+
+.fact {
+  padding: 14px 18px;
+  border: 1px solid #e2e6ec;
+  border-radius: 6px;
+}
+
+.fact__label {
+  margin-bottom: 6px;
   font-size: 14px;
+  color: #666;
+}
+
+.fact__value {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.listLabel {
+  margin: 0 0 12px;
+  font-size: 16px;
+  color: #444;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
   color: #444;
 
   li {
-    margin-bottom: 6px;
+    position: relative;
+    padding-left: 20px;
+    line-height: 1.5;
 
-    strong {
-      color: #222;
-      margin-right: 6px;
+    & + li {
+      margin-top: 10px;
     }
-  }
-}
-
-.journalCard__indexesLabel {
-  font-size: 14px;
-  color: #444;
-  margin: 0 0 8px;
-
-  strong {
-    color: #222;
-  }
-}
-
-.journalCard__indexes {
-  margin: 0 0 18px;
-  padding: 0;
-  list-style: none;
-  font-size: 14px;
-  color: #444;
-
-  li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 8px;
 
     &::before {
       content: '';
-      flex-shrink: 0;
+      position: absolute;
+      top: 9px;
+      left: 0;
       width: 6px;
       height: 6px;
-      background: #1e90ff;
       border-radius: 50%;
+      background: #1e90ff;
     }
   }
 }
 
-.journalCard__link {
-  display: inline-block;
-  width: fit-content;
-  font-size: 14px;
+.siteLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 13px 22px;
+  border-radius: 6px;
+  background: rgb(24, 13, 143);
+  font-size: 16px;
   font-weight: 600;
-  color: #1e90ff;
+  color: #fff;
   text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.2s ease;
+  transition: background 0.2s ease;
 
   &:hover {
-    border-color: #1e90ff;
+    background: rgb(38, 24, 184);
+  }
+
+  i {
+    font-size: 14px;
   }
 }
 
-.journalCard__archiveList {
-  list-style: none;
-  padding: 0;
+.message {
   margin: 0;
-  font-size: 14px;
-  color: #444;
-
-  li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 10px;
-    padding: 10px 0;
-    border-bottom: 1px dashed #e5e5e5;
-
-    &:last-child {
-      border-bottom: none;
-    }
-  }
+  font-size: 16px;
+  color: #666;
 }
 
-.journalCard__archiveYear {
+// --- Редколлегия ---
+
+.chief {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  border-left: 4px solid #1e90ff;
+  border-radius: 6px;
+  background: #eef6fe;
+}
+
+.chief__label {
+  font-size: 14px;
+  color: #555;
+}
+
+.chief__name {
+  font-size: 20px;
   font-weight: 700;
-  color: #222;
-  min-width: 44px;
 }
 
-.journalCard__archiveIssues {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+.chief__degree {
+  font-size: 15px;
+  color: #444;
 }
 
-.journalCard__archiveIssue {
-  background: none;
-  border: none;
-  padding: 0;
-  font: inherit;
-  color: #1e90ff;
-  text-decoration: none;
-  cursor: pointer;
-
-  &:hover {
-    text-decoration: underline;
-  }
-}
-
-.journalCard__archiveSep {
-  color: #bbb;
-  margin: 0 8px;
-}
-
-.journalCard__archiveEmpty {
-  font-size: 14px;
-  color: #888;
+// Две колонки там, где имя и степень помещаются в одну строку, иначе одна.
+.members {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  column-gap: 40px;
   margin: 0;
-}
-
-.journalCard__apiArchiveList {
+  padding: 0;
   list-style: none;
-  padding: 0;
-  margin: 0;
 }
 
-.journalCard__apiArchiveItem {
-  border-bottom: 1px dashed #e5e5e5;
-
-  &:last-child {
-    border-bottom: none;
-  }
-}
-
-.journalCard__apiArchiveLink {
+.member {
   display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 14px 0;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e2e6ec;
+  line-height: 1.35;
+}
+
+.member__name {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.member__degree {
+  flex-shrink: 0;
+  font-size: 14px;
+  color: #666;
+}
+
+// --- Архив выпусков ---
+
+.issues {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 16px;
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+  scroll-margin-top: 20px;
+  transition: opacity 0.2s ease;
+}
+
+.issuesLoading {
+  opacity: 0.45;
+}
+
+.issue {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   text-decoration: none;
-  color: inherit;
-  transition: opacity 0.15s ease;
 
-  &:hover {
-    opacity: 0.75;
+  &:hover .issue__cover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  }
 
-    .journalCard__apiArchiveTitle {
-      color: #1e90ff;
-    }
+  &:hover .issue__title {
+    color: #0f6dc4;
   }
 }
 
-.journalCard__apiArchiveCover {
-  width: 56px;
-  height: 74px;
-  flex-shrink: 0;
+// Обложки отсканированы в разных размерах — рамка у всех одна (пропорции A4).
+.issue__cover {
+  aspect-ratio: 5 / 7;
+  margin-bottom: 6px;
+  border: 1px solid #e0e0e0;
+  background: #f3f4f6;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
 
   img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border: 1px solid #e0e0e0;
   }
 }
 
-.journalCard__apiArchiveCoverPlaceholder {
-  width: 100%;
-  height: 100%;
-  background: #f0f0f0;
-  border: 1px solid #e0e0e0;
-}
-
-.journalCard__apiArchiveTitle {
+.issue__title {
   font-size: 15px;
   font-weight: 600;
+  line-height: 1.35;
   color: #2b2b2b;
+  overflow-wrap: break-word;
   transition: color 0.15s ease;
 }
 
-.journalCard__referenceLink {
-  background: none;
-  border: none;
-  padding: 0;
-  font: inherit;
-  text-align: left;
-  color: #444;
-  text-decoration: none;
-  cursor: pointer;
+.issue__year {
+  font-size: 14px;
+  color: #666;
+}
 
-  &:hover {
-    color: #1e90ff;
-    text-decoration: underline;
+@media (min-width: 560px) {
+  .facts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .issues {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-// Чуть шире телефона — заголовку хватает места на одну строку крупнее
-@media (min-width: 480px) {
-  .journalCard__title {
-    font-size: 20px;
-  }
-}
-
-// Планшет и выше — картинка+вкладки слева, контент справа
-@media (min-width: 700px) {
-  .journalCard__title {
-    font-size: 22px;
-  }
-
-  .journalCard__body {
+@media (min-width: 800px) {
+  .journal {
     flex-direction: row;
     align-items: flex-start;
+    gap: 40px;
+    padding: 40px 0 64px;
   }
 
-  .journalCard__side {
-    width: 220px;
-    flex-shrink: 0;
+  .side {
+    flex: 0 0 230px;
+  }
+
+  .cover {
+    max-width: none;
+    margin-bottom: 20px;
   }
 }
 
-// Десктоп — два журнала рядом, разделённые серой полосой посередине
-@media (min-width: 1000px) {
-  .container {
-    padding: 40px 0;
+@media (min-width: 1100px) {
+  .journal {
+    gap: 56px;
   }
 
-  .journalsGrid {
-    grid-template-columns: 1fr 1px 1fr;
-    gap: 40px;
-    align-items: stretch;
+  .side {
+    flex-basis: 280px;
   }
 
-  .divider {
-    display: block;
-    width: 1px;
-    background: #ddd;
+  .heading {
+    font-size: 24px;
+  }
+
+  .description {
+    font-size: 17px;
+  }
+
+  .issues {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px 20px;
   }
 }

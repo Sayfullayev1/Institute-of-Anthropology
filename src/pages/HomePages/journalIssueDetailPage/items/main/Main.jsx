@@ -7,7 +7,11 @@ import Category from '@/components/category/Category';
 import Container from '@/components/container/Container';
 import { LanguageContext } from '@/context/LanguageContext';
 import getApiUrl from '@/api/api';
-import Section, { JOURNAL_TITLE } from '../section/Section';
+import { JOURNALS } from '@/pages/HomePages/journalPage/journals';
+import Section from '../section/Section';
+
+// Выпуски с отдельными страницами есть только у этого журнала.
+const JOURNAL = JOURNALS.materialCulture;
 
 export default function Main() {
   const { id } = useParams();
@@ -27,7 +31,7 @@ export default function Main() {
 
   const menuData = [
     { text: { uz: 'Negiz bet', en: 'Home' }, link: '/' },
-    { text: JOURNAL_TITLE, link: '/journal' },
+    { text: JOURNAL.title, link: JOURNAL.path },
     { text: { uz: item ? item.title[language] : '...', en: item ? item.title[language] : '...' }, link: '#' },
   ];
 
@@ -36,7 +40,7 @@ export default function Main() {
       <Category data={menuData} />
 
       <Container>
-        <Section item={item} notFound={notFound} language={language} />
+        <Section item={item} journal={JOURNAL} notFound={notFound} language={language} />
       </Container>
     </main>
   );

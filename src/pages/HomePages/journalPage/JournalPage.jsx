@@ -1,10 +1,11 @@
 import React from 'react'
 import Main from './items/main/Main'
 
-export default function JournalPage() {
+// journal — один из JOURNALS (journals.js).
+export default function JournalPage({ journal }) {
   return (
     <div>
-      <Main />
+      <Main journal={journal} />
     </div>
   )
 }

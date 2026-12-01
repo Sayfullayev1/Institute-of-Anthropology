@@ -2,8 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import style from './section.module.scss';
 
-const JOURNAL_TITLE = { uz: 'O‘ZBEKISTON MODDIY MADANIYATI TARIXI', en: 'THE HISTORY OF MATERIAL CULTURE OF UZBEKISTAN' };
-
 function PdfIcon() {
   return (
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
@@ -19,7 +17,7 @@ function PdfIcon() {
   );
 }
 
-export default function Section({ item, notFound, language }) {
+export default function Section({ item, journal, notFound, language }) {
   if (notFound) {
     return (
       <p className={style.notFound}>
@@ -79,10 +77,10 @@ export default function Section({ item, notFound, language }) {
               <td>{language === 'en' ? 'Series/journal' : 'Seriya/jurnal'}</td>
               <td>
                 <Link
-                  to={language === 'en' ? '/journal' : `/${language}/journal`}
+                  to={language === 'en' ? journal.path : `/${language}${journal.path}`}
                   className={style.issue__seriesLink}
                 >
-                  {JOURNAL_TITLE[language]}
+                  {journal.title[language]}
                 </Link>
               </td>
             </tr>
@@ -100,5 +98,3 @@ export default function Section({ item, notFound, language }) {
     </div>
   );
 }
-
-export { JOURNAL_TITLE };

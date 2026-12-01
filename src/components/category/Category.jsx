@@ -11,7 +11,8 @@ import { Link } from 'react-router-dom';
 // узбекский — с "/uz" (см. ту же логику в LanguageContext.jsx).
 function localizeLink(path, language) {
   if (!path || path === '#' || language !== 'uz') return path;
-  if (path.startsWith('/uz')) return path;
+  // Именно "/uz" целиком: адрес /uzbek-anthropological-journal тоже начинается с "/uz".
+  if (/^\/uz(\/|$)/.test(path)) return path;
   return path === '/' ? '/uz' : `/uz${path}`;
 }
 

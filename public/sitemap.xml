@@ -146,20 +146,36 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://anthropology.uz/archaeological-geophysics-department" />
   </url>
   <url>
-    <loc>https://anthropology.uz/journal</loc>
-    <lastmod>2026-09-04</lastmod>
+    <loc>https://anthropology.uz/uzbek-anthropological-journal</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
-    <xhtml:link rel="alternate" hreflang="en" href="https://anthropology.uz/journal" />
-    <xhtml:link rel="alternate" hreflang="uz" href="https://anthropology.uz/uz/journal" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://anthropology.uz/journal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://anthropology.uz/uzbek-anthropological-journal" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://anthropology.uz/uz/uzbek-anthropological-journal" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anthropology.uz/uzbek-anthropological-journal" />
   </url>
   <url>
-    <loc>https://anthropology.uz/uz/journal</loc>
-    <lastmod>2026-09-04</lastmod>
+    <loc>https://anthropology.uz/uz/uzbek-anthropological-journal</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
-    <xhtml:link rel="alternate" hreflang="en" href="https://anthropology.uz/journal" />
-    <xhtml:link rel="alternate" hreflang="uz" href="https://anthropology.uz/uz/journal" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://anthropology.uz/journal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://anthropology.uz/uzbek-anthropological-journal" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://anthropology.uz/uz/uzbek-anthropological-journal" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anthropology.uz/uzbek-anthropological-journal" />
+  </url>
+  <url>
+    <loc>https://anthropology.uz/history-of-material-culture-of-uzbekistan</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anthropology.uz/history-of-material-culture-of-uzbekistan" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://anthropology.uz/uz/history-of-material-culture-of-uzbekistan" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anthropology.uz/history-of-material-culture-of-uzbekistan" />
+  </url>
+  <url>
+    <loc>https://anthropology.uz/uz/history-of-material-culture-of-uzbekistan</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anthropology.uz/history-of-material-culture-of-uzbekistan" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://anthropology.uz/uz/history-of-material-culture-of-uzbekistan" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anthropology.uz/history-of-material-culture-of-uzbekistan" />
   </url>
   <url>
     <loc>https://anthropology.uz/news</loc>

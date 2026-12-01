@@ -4,8 +4,8 @@ import Category from '@/components/category/Category';
 import Section from '@/pages/HomePages/journalPage/items/section/Section';
 import Container from '@/components/container/Container';
 
-export default function Main() {
-  
+export default function Main({ journal }) {
+
   const menuData = [
     {
       text: {
@@ -15,11 +15,8 @@ export default function Main() {
       link: "/",
     },
     {
-      text: {
-        uz: "Jurnal",
-        en: "Journal",
-      },
-      link: "/journal",
+      text: journal.title,
+      link: journal.path,
     },
   ];
 
@@ -29,7 +26,7 @@ export default function Main() {
       <Category data={menuData} />
 
       <Container>
-        <Section />
+        <Section journal={journal} />
       </Container>
 
     </main>
