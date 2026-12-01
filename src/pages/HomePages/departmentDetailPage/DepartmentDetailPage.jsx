@@ -1,12 +1,11 @@
 import React, { useContext, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import axios from 'axios';
 
 import style from './departmentDetailPage.module.scss';
 import Category from '@/components/category/Category';
 import Container from '@/components/container/Container';
 import PagePlaceholder from '@/components/pagePlaceholder/PagePlaceholder';
-import UserPlaceholder from '@/components/userPlaceholder/UserPlaceholder';
+import StaffGrid from '@/components/staffGrid/StaffGrid';
 import { LanguageContext } from '@/context/LanguageContext';
 import getApiUrl from '@/api/api';
 
@@ -185,28 +184,7 @@ export default function DepartmentDetailPage({ deptSlug }) {
               <h2 className={style.department__subheading}>
                 {language === 'en' ? 'Staff' : 'Bo‘lim xodimlari'} ({staff.length})
               </h2>
-              <ul className={style.staffGrid}>
-                {staff.map((member) => (
-                  <li key={member.id} className={style.staffGrid__item}>
-                    <Link
-                      to={language === 'en' ? `/${deptSlug}/staff/${member.slug}` : `/${language}/${deptSlug}/staff/${member.slug}`}
-                      className={style.staffGrid__link}
-                    >
-                      <div className={style.staffGrid__photo}>
-                        {member.photo ? (
-                          <img src={member.photo} alt={member.fullName?.[language]} />
-                        ) : (
-                          <div className={style.staffGrid__photoPlaceholder}>
-                            <UserPlaceholder className={style.staffGrid__photoIcon} />
-                          </div>
-                        )}
-                      </div>
-                      <span className={style.staffGrid__name}>{member.fullName?.[language]}</span>
-                      <span className={style.staffGrid__position}>{member.position?.[language]}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <StaffGrid staff={staff} />
             </section>
           )}
         </div>
