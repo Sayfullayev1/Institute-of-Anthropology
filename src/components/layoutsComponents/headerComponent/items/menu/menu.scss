@@ -22,9 +22,12 @@
 .menu-item {
   width: 68%;
   max-width: 420px;
-  height: 100vh;
   position: fixed;
+  // top + bottom, а не height: 100vh. На телефоне 100vh считается без панели
+  // браузера, то есть больше видимого экрана: низ меню уходил под неё, и до
+  // последних пунктов нельзя было долистать.
   top: 0;
+  bottom: 0;
   right: 0;
   z-index: 280;
   background: #ffffff;
@@ -177,7 +180,19 @@
 
   &__content {
     flex: 1;
+    min-height: 0;
     overflow-y: auto;
+    overscroll-behavior: contain; // в конце списка не листается страница под меню
+    padding-bottom: 24px;
+
+    // Видимая полоса: на телефонах стандартная появляется только во время
+    // прокрутки. iPhone эти стили не учитывает и показывает свою.
+    &::-webkit-scrollbar { width: 5px; }
+    &::-webkit-scrollbar-track { background: #f0f2f5; }
+    &::-webkit-scrollbar-thumb {
+      background: #a9b4c2;
+      border-radius: 3px;
+    }
   }
 
   &__section {
