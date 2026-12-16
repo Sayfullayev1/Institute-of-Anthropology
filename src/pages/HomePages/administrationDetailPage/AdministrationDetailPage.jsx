@@ -7,6 +7,7 @@ import Category from '@/components/category/Category';
 import Container from '@/components/container/Container';
 import { LanguageContext } from '@/context/LanguageContext';
 import getApiUrl from '@/api/api';
+import ScholarlyStats from '@/components/scholarlyStats/ScholarlyStats';
 
 export default function AdministrationDetailPage() {
   const { slug } = useParams();
@@ -99,6 +100,8 @@ export default function AdministrationDetailPage() {
                   {item.documentTitle?.[language] || (language === 'en' ? 'Document (PDF)' : 'Hujjat (PDF)')}
                 </a>
               )}
+
+              <ScholarlyStats link={`/administration/${slug}`} />
             </div>
           </div>
         )}

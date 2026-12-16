@@ -1,0 +1,240 @@
+.stats {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid #e5e8ec;
+  color: #2b2b2b;
+}
+
+.heading {
+  margin: 0 0 16px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.subheading {
+  margin: 28px 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+// --- Цифры ---
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px;
+  border: 1px solid #e2e6ec;
+  border-radius: 6px;
+}
+
+.tile__label {
+  font-size: 14px;
+  color: #666;
+}
+
+.tile__value {
+  margin: 4px 0 2px;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.tile__note {
+  margin: 0;
+  font-size: 12px;
+  color: #8a929c;
+}
+
+// --- График по годам ---
+
+.chart {
+  position: relative;
+  padding-left: 28px; // место под подписи оси
+  padding-right: 12px; // подпись последнего года шире своего столбца
+}
+
+.chart__plot {
+  position: relative;
+  height: 160px;
+  margin-top: 18px; // место под подпись самого высокого столбца
+}
+
+.chart__grid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 1px solid #eceff3;
+}
+
+.chart__baseline {
+  border-top-color: #cfd5dd;
+}
+
+.chart__tick {
+  position: absolute;
+  right: calc(100% + 8px);
+  top: -8px;
+  font-size: 12px;
+  line-height: 16px;
+  color: #8a929c;
+}
+
+.chart__bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+}
+
+// Колонка целиком — зона наведения, сам столбец внутри неё не шире 24px.
+.chart__slot {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  cursor: default;
+}
+
+.chart__bar {
+  position: relative;
+  width: min(24px, 70%);
+  min-height: 3px;
+  border-radius: 4px 4px 0 0;
+  background: #1e90ff;
+  transition: background 0.15s ease;
+}
+
+.chart__slotActive .chart__bar {
+  background: #0f6dc4;
+}
+
+.chart__peak {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  font-weight: 600;
+  color: #2b2b2b;
+}
+
+.chart__tooltip {
+  position: absolute;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #2b2b2b;
+  font-size: 13px;
+  line-height: 1.35;
+  color: #fff;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+
+  &[data-edge='start'] {
+    left: 0;
+    transform: none;
+  }
+
+  &[data-edge='end'] {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+}
+
+.chart__years {
+  display: flex;
+  margin-top: 6px;
+
+  span {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    color: #8a929c;
+    text-align: center;
+    white-space: nowrap;
+    overflow: visible;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  border: 0;
+}
+
+// --- Последние работы ---
+
+.works {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.work {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 0;
+  border-bottom: 1px dashed #e5e5e5;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.work__title {
+  font-size: 15px;
+  line-height: 1.45;
+  color: #2b2b2b;
+  overflow-wrap: anywhere;
+}
+
+a.work__title {
+  color: #1e90ff;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.work__meta {
+  font-size: 13px;
+  color: #777;
+}
+
+.source {
+  margin: 18px 0 0;
+  font-size: 13px;
+  color: #8a929c;
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+
+    &:hover {
+      color: #1e90ff;
+    }
+  }
+}

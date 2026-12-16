@@ -6,6 +6,7 @@ import style from './staffDetailPage.module.scss';
 import Category from '@/components/category/Category';
 import Container from '@/components/container/Container';
 import UserPlaceholder from '@/components/userPlaceholder/UserPlaceholder';
+import ScholarlyStats from '@/components/scholarlyStats/ScholarlyStats';
 import { LanguageContext } from '@/context/LanguageContext';
 import getApiUrl from '@/api/api';
 
@@ -143,6 +144,8 @@ export default function StaffDetailPage() {
                   </ul>
                 </>
               )}
+
+              <ScholarlyStats link={`/${deptSlug}/staff/${slug}`} />
             </div>
           </div>
         )}
