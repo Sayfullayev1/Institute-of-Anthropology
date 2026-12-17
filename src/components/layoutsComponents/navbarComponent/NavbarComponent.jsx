@@ -33,8 +33,21 @@ function SmartLink({ to, language, className, onClick, children }) {
 export default function NavbarComponent() {
   const { language } = useContext(LanguageContext);
   const [openSubmenuIndex, setOpenSubmenuIndex] = useState(null); // Состояние для управления открытием подменю
+  // Третий уровень открывается вправо, как у всех. Влево — только если справа
+  // не хватает места (на узких экранах у последних пунктов он обрезался бы).
+  const [leftSubmenu, setLeftSubmenu] = useState(null); // ключ "index-subIndex"
 
- 
+  const placeSubmenu = (event, key) => {
+    const list = event.currentTarget.querySelector('.navbar__extendedItem__list');
+    setLeftSubmenu((prev) => (prev === key ? null : prev));
+    requestAnimationFrame(() => {
+      if (!list) return;
+      const overflows = list.getBoundingClientRect().right > document.documentElement.clientWidth;
+      setLeftSubmenu((prev) => (overflows ? key : (prev === key ? null : prev)));
+    });
+  };
+
+
 
  
   let data = menuData
@@ -95,7 +108,11 @@ export default function NavbarComponent() {
 
                           if (hasChildren) {
                             return (
-                              <li className='navbar__submenu__item navbar__submenu__extended-item' key={subIndex}>
+                              <li
+                                className={`navbar__submenu__item navbar__submenu__extended-item${leftSubmenu === `${index}-${subIndex}` ? ' navbar__submenu__extended-item--left' : ''}`}
+                                key={subIndex}
+                                onMouseEnter={(e) => placeSubmenu(e, `${index}-${subIndex}`)}
+                              >
                                 <SmartLink
                                   className='navbar__submenu__link'
                                   to={subItem.link}

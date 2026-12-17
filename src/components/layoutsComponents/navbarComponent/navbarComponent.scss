@@ -161,12 +161,9 @@
 }
 
 
-// У двух последних пунктов (Innovatsiya, Kommunikatsiya) справа мало места:
-// третий уровень меню открывается влево, иначе на экранах ~1000px он
-// уходил за правый край и длинные пункты обрезались.
-@media (min-width: 900px) {
-  .navbar__item:nth-last-child(-n + 2) .navbar__extendedItem__list {
-    left: auto;
-    right: 100%;
-  }
+// Третий уровень, которому справа не хватает места (решает NavbarComponent
+// при наведении), открывается влево, иначе он уходил бы за край экрана.
+.navbar__submenu__extended-item--left .navbar__extendedItem__list {
+  left: auto;
+  right: 100%;
 }
