@@ -6,7 +6,7 @@ import style from './staffDetailPage.module.scss';
 import Category from '@/components/category/Category';
 import Container from '@/components/container/Container';
 import UserPlaceholder from '@/components/userPlaceholder/UserPlaceholder';
-import ScholarlyStats from '@/components/scholarlyStats/ScholarlyStats';
+import { useScholarlyStats, ScholarlySummary, ScholarlyDetails } from '@/components/scholarlyStats/ScholarlyStats';
 import { LanguageContext } from '@/context/LanguageContext';
 import getApiUrl from '@/api/api';
 
@@ -28,6 +28,8 @@ export default function StaffDetailPage() {
 
   const [item, setItem] = useState(null);
   const [notFound, setNotFound] = useState(false);
+  // Грузится сразу, параллельно с данными сотрудника, — цифры не появляются с опозданием.
+  const scholarly = useScholarlyStats(`/${deptSlug}/staff/${slug}`);
 
   useEffect(() => {
     setItem(null);
@@ -96,6 +98,8 @@ export default function StaffDetailPage() {
                 <p className={style.staff__degree}>{item.academicDegree[language]}</p>
               )}
 
+              <ScholarlySummary stats={scholarly} />
+
               {item.researchInterests?.[language] && (
                 <>
                   <h2 className={style.staff__subheading}>
@@ -145,7 +149,7 @@ export default function StaffDetailPage() {
                 </>
               )}
 
-              <ScholarlyStats link={`/${deptSlug}/staff/${slug}`} />
+              <ScholarlyDetails stats={scholarly} />
             </div>
           </div>
         )}

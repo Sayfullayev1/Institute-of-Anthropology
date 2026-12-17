@@ -3,10 +3,15 @@ import axios from 'axios';
 import styles from './scholarlyStats.module.scss';
 import { LanguageContext } from '@/context/LanguageContext';
 import getApiUrl from '@/api/api';
+import YearChart, { formatNumber } from '@/components/yearChart/YearChart';
 
 // Научные показатели на личной странице: по ссылке на эту страницу сервер
 // находит ORCID человека в списке ORCID (админка → Raqamlashtirish → ORCID)
-// и отдаёт данные из ORCID и OpenAlex. Нет ORCID или данных — блока нет.
+// и отдаёт данные из ORCID и OpenAlex. Нет ORCID или данных — ничего не показываем.
+//
+// Страница вызывает useScholarlyStats(ссылка) сразу, вместе со своей загрузкой,
+// и ставит две части: ScholarlySummary — цифры и график вверху, рядом с фото;
+// ScholarlyDetails — последние работы ниже по странице.
 
 const TEXT = {
   heading: { uz: 'Ilmiy ko‘rsatkichlar', en: 'Research metrics' },
@@ -16,7 +21,6 @@ const TEXT = {
   years: { uz: 'Nashr yillari', en: 'Publishing years' },
   perYear: { uz: 'Yillar bo‘yicha nashrlar', en: 'Publications per year' },
   latest: { uz: 'So‘nggi nashrlar', en: 'Recent publications' },
-  year: { uz: 'Yil', en: 'Year' },
   count: { uz: 'Nashrlar soni', en: 'Publications' },
   source: { uz: 'Manba', en: 'Source' },
   daily: { uz: 'Ma’lumotlar har kuni yangilanadi.', en: 'Updated daily.' },
@@ -39,171 +43,114 @@ const WORK_TYPES = {
   report: { uz: 'Hisobot', en: 'Report' },
 };
 
-const formatNumber = (n) => n.toLocaleString('en-US').replace(/,/g, ' ');
-
 const countLabel = (n, language) => (language === 'en'
   ? `${n} publication${n === 1 ? '' : 's'}`
   : `${n} ta nashr`);
 
-// Верх шкалы — круглое число, чтобы подписи оси были ровными.
-function niceMax(max) {
-  if (max <= 4) return Math.max(max, 1);
-  const step = max <= 10 ? 2 : 5;
-  return Math.ceil(max / step) * step;
-}
 
-// Подписи годов не должны налезать друг на друга: при многих столбцах
-// подписываем только каждый 2-й или 5-й год.
-function labelStep(bars) {
-  if (bars <= 8) return 1;
-  if (bars <= 16) return 2;
-  return 5;
-}
+const hasData = (stats) => Boolean(stats && (stats.works || stats.citations !== null));
 
-function YearChart({ data, language }) {
-  const [active, setActive] = useState(null);
-  const max = Math.max(...data.map((d) => d.count));
-  const top = niceMax(max);
-  const ticks = top % 2 === 0 && top > 2 ? [top, top / 2, 0] : [top, 0];
-  const step = labelStep(data.length);
-  const peak = data.findIndex((d) => d.count === max);
-
-  return (
-    <div className={styles.chart}>
-      <div className={styles.chart__plot} onMouseLeave={() => setActive(null)}>
-        {ticks.map((t) => (
-          <div key={t} className={t === 0 ? `${styles.chart__grid} ${styles.chart__baseline}` : styles.chart__grid} style={{ bottom: `${(t / top) * 100}%` }}>
-            <span className={styles.chart__tick}>{t}</span>
-          </div>
-        ))}
-
-        <div className={styles.chart__bars} aria-hidden="true">
-          {data.map((d, i) => (
-            <div
-              key={d.year}
-              className={active === i ? `${styles.chart__slot} ${styles.chart__slotActive}` : styles.chart__slot}
-              onMouseEnter={() => setActive(i)}
-              onClick={() => setActive(i)}
-            >
-              {d.count > 0 && (
-                <div className={styles.chart__bar} style={{ height: `${(d.count / top) * 100}%` }}>
-                  {i === peak && active === null && <span className={styles.chart__peak}>{d.count}</span>}
-                </div>
-              )}
-              {active === i && (
-                <div
-                  className={styles.chart__tooltip}
-                  style={{ bottom: `${(d.count / top) * 100}%` }}
-                  data-edge={i < 2 ? 'start' : i > data.length - 3 ? 'end' : undefined}
-                >
-                  <strong>{d.year}</strong>
-                  <span>{countLabel(d.count, language)}</span>
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className={styles.chart__years} aria-hidden="true">
-        {data.map((d) => (
-          <span key={d.year}>{d.year % step === 0 || step === 1 ? d.year : ''}</span>
-        ))}
-      </div>
-
-      {/* Те же числа таблицей — для экранных дикторов. */}
-      <table className={styles.srOnly}>
-        <caption>{TEXT.perYear[language]}</caption>
-        <thead>
-          <tr><th scope="col">{TEXT.year[language]}</th><th scope="col">{TEXT.count[language]}</th></tr>
-        </thead>
-        <tbody>
-          {data.map((d) => (
-            <tr key={d.year}><td>{d.year}</td><td>{d.count}</td></tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-export default function ScholarlyStats({ link }) {
-  const { language } = useContext(LanguageContext);
-  const [stats, setStats] = useState(null);
+// undefined — ещё грузится, null — показывать нечего, иначе — данные.
+export function useScholarlyStats(link) {
+  const [stats, setStats] = useState(undefined);
 
   useEffect(() => {
     let cancelled = false;
-    setStats(null);
+    setStats(undefined);
     axios.get(`${getApiUrl()}/api/orcid/stats`, { params: { link } })
-      .then((response) => { if (!cancelled) setStats(response.data.data); })
-      .catch(() => {}); // нет данных — просто нет блока
+      .then((response) => { if (!cancelled) setStats(hasData(response.data.data) ? response.data.data : null); })
+      .catch(() => { if (!cancelled) setStats(null); });
     return () => { cancelled = true; };
   }, [link]);
 
-  if (!stats || (!stats.works && stats.citations === null)) return null;
+  return stats;
+}
 
-  const tiles = [
-    stats.works > 0 && { key: 'works', value: formatNumber(stats.works), note: stats.worksSource === 'orcid' ? 'ORCID' : 'OpenAlex' },
-    stats.citations !== null && { key: 'citations', value: formatNumber(stats.citations), note: 'OpenAlex' },
-    stats.hIndex !== null && { key: 'hIndex', value: stats.hIndex, note: 'OpenAlex' },
+// Цифры и график вверху страницы, рядом с фото.
+export function ScholarlySummary({ stats }) {
+  const { language } = useContext(LanguageContext);
+
+  if (stats === null) return null;
+  if (stats === undefined) {
+    return <div className={`${styles.summary} ${styles.summaryLoading}`} aria-hidden="true" />;
+  }
+
+  const metrics = [
+    stats.works > 0 && { key: 'works', value: formatNumber(stats.works) },
+    stats.citations !== null && { key: 'citations', value: formatNumber(stats.citations) },
+    stats.hIndex !== null && { key: 'hIndex', value: stats.hIndex },
     stats.firstYear && {
       key: 'years',
       value: stats.firstYear === stats.lastYear ? stats.firstYear : `${stats.firstYear}–${stats.lastYear}`,
-      note: 'ORCID',
     },
   ].filter(Boolean);
 
   return (
-    <section className={styles.stats}>
-      <h2 className={styles.heading}>{TEXT.heading[language]}</h2>
-
-      <dl className={styles.tiles}>
-        {tiles.map((t) => (
-          <div key={t.key} className={styles.tile}>
-            <dt className={styles.tile__label}>{TEXT[t.key][language]}</dt>
-            <dd className={styles.tile__value}>{t.value}</dd>
-            <dd className={styles.tile__note}>{t.note}</dd>
+    <div className={styles.summary}>
+      <dl className={styles.metrics}>
+        {metrics.map((m) => (
+          <div key={m.key} className={styles.metric}>
+            <dt className={styles.metric__label}>{TEXT[m.key][language]}</dt>
+            <dd className={styles.metric__value}>{m.value}</dd>
           </div>
         ))}
       </dl>
 
       {stats.worksByYear.length >= 2 && (
-        <>
-          <h3 className={styles.subheading}>{TEXT.perYear[language]}</h3>
-          <YearChart data={stats.worksByYear} language={language} />
-        </>
+        <div className={styles.summary__chart}>
+          <p className={styles.summary__chartTitle}>{TEXT.perYear[language]}</p>
+          <YearChart
+            data={stats.worksByYear}
+            language={language}
+            valueLabel={countLabel}
+            caption={TEXT.perYear[language]}
+            valueHeader={TEXT.count[language]}
+            height={84}
+          />
+        </div>
       )}
 
-      {stats.latest.length > 0 && (
-        <>
-          <h3 className={styles.subheading}>{TEXT.latest[language]}</h3>
-          <ol className={styles.works}>
-            {stats.latest.map((w, i) => (
-              <li key={i} className={styles.work}>
-                {w.url ? (
-                  <a href={w.url} target="_blank" rel="noopener noreferrer" className={styles.work__title}>{w.title}</a>
-                ) : (
-                  <span className={styles.work__title}>{w.title}</span>
-                )}
-                <span className={styles.work__meta}>
-                  {[w.journal, w.year, WORK_TYPES[w.type]?.[language]].filter(Boolean).join(' · ')}
-                </span>
-              </li>
-            ))}
-          </ol>
-        </>
-      )}
-
-      <p className={styles.source}>
-        {TEXT.source[language]}:{' '}
-        <a href={`https://orcid.org/${stats.orcid}`} target="_blank" rel="noopener noreferrer">ORCID {stats.orcid}</a>
+      <p className={styles.summary__sources}>
+        <i className="fa-brands fa-orcid" aria-hidden="true" />
+        <a href={`https://orcid.org/${stats.orcid}`} target="_blank" rel="noopener noreferrer">ORCID</a>
         {stats.openalexUrl && (
           <>
-            {', '}
+            {' · '}
             <a href={stats.openalexUrl} target="_blank" rel="noopener noreferrer">OpenAlex</a>
           </>
         )}
-        . {TEXT.daily[language]}
+        <span>· {TEXT.daily[language]}</span>
+      </p>
+    </div>
+  );
+}
+
+// Последние работы — обычный раздел ниже по странице.
+export function ScholarlyDetails({ stats }) {
+  const { language } = useContext(LanguageContext);
+
+  if (!stats || !stats.latest.length) return null;
+
+  return (
+    <section className={styles.details}>
+      <h2 className={styles.heading}>{TEXT.latest[language]}</h2>
+      <ol className={styles.works}>
+        {stats.latest.map((w, i) => (
+          <li key={i} className={styles.work}>
+            {w.url ? (
+              <a href={w.url} target="_blank" rel="noopener noreferrer" className={styles.work__title}>{w.title}</a>
+            ) : (
+              <span className={styles.work__title}>{w.title}</span>
+            )}
+            <span className={styles.work__meta}>
+              {[w.journal, w.year, WORK_TYPES[w.type]?.[language]].filter(Boolean).join(' · ')}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p className={styles.source}>
+        {TEXT.source[language]}:{' '}
+        <a href={`https://orcid.org/${stats.orcid}`} target="_blank" rel="noopener noreferrer">ORCID {stats.orcid}</a>
       </p>
     </section>
   );

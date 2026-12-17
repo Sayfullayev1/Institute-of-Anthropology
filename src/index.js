@@ -91,6 +91,7 @@ import AntiCorruptionPage from './pages/CommunicationPages/antiCorruptionPage/An
 
 
 /* Digitalization Page */
+import DigitalGovernancePage from './pages/DigitalizationPages/digitalGovernancePage/DigitalGovernancePage';
 import OrcidPage from './pages/DigitalizationPages/orcidPage/OrcidPage';
 import CybersecurityPage from './pages/DigitalizationPages/cybersecurityPage/CybersecurityPage';
 
@@ -223,6 +224,7 @@ root.render(
 
               {/* Digitalization Pages */}
 
+              <Route path="/:lang?/digital-governance" element={<DigitalGovernancePage />} />
               <Route path="/:lang?/orcid" element={<OrcidPage />} />
               <Route path="/:lang?/cybersecurity" element={<CybersecurityPage />} />
 

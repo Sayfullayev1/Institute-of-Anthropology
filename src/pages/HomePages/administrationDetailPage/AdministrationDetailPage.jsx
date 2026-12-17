@@ -7,7 +7,7 @@ import Category from '@/components/category/Category';
 import Container from '@/components/container/Container';
 import { LanguageContext } from '@/context/LanguageContext';
 import getApiUrl from '@/api/api';
-import ScholarlyStats from '@/components/scholarlyStats/ScholarlyStats';
+import { useScholarlyStats, ScholarlySummary, ScholarlyDetails } from '@/components/scholarlyStats/ScholarlyStats';
 
 export default function AdministrationDetailPage() {
   const { slug } = useParams();
@@ -15,6 +15,8 @@ export default function AdministrationDetailPage() {
 
   const [item, setItem] = useState(null);
   const [notFound, setNotFound] = useState(false);
+  // Грузится сразу, параллельно с данными сотрудника, — цифры не появляются с опозданием.
+  const scholarly = useScholarlyStats(`/administration/${slug}`);
 
   useEffect(() => {
     setItem(null);
@@ -79,6 +81,8 @@ export default function AdministrationDetailPage() {
                 )}
               </ul>
 
+              <ScholarlySummary stats={scholarly} />
+
               <h2 className={style.staff__subheading}>
                 {language === 'en' ? 'Research interest' : 'Izlanish yonalishi'}
               </h2>
@@ -101,7 +105,7 @@ export default function AdministrationDetailPage() {
                 </a>
               )}
 
-              <ScholarlyStats link={`/administration/${slug}`} />
+              <ScholarlyDetails stats={scholarly} />
             </div>
           </div>
         )}

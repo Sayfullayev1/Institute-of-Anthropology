@@ -326,6 +326,13 @@
         "items": [
           {
             "Name": {
+              "uz": "Raqamli boshqaruv",
+              "en": "Digital Governance"
+            },
+            "link": "/digital-governance"
+          },
+          {
+            "Name": {
               "uz": "ORCID",
               "en": "ORCID"
             },

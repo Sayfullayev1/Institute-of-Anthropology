@@ -5,20 +5,12 @@ import axios from 'axios';
 import './section.scss';
 import { LanguageContext } from '@/context/LanguageContext';
 import getApiUrl from '@/api/api';
+import { ORCID_GROUPS as GROUPS } from '../../../orcidGroups';
 
-// Сами люди ведутся в админке (раздел ORCID), здесь только названия групп.
-// Ключи и порядок — те же, что в orcidRoute на бэкенде и на странице админки.
+// Сами люди ведутся в админке (раздел ORCID), названия групп — в orcidGroups.js.
 //
 // Ism har bir a'zo uchun bitta qator — ORCID sahifasining o'zida (orcid.org/<id>)
 // qanday ko'rsatilsa, shundayligicha. Til bo'yicha tarjima qilinmaydi.
-const GROUPS = [
-    { key: 'administration', title: { uz: 'Boshqaruv', en: 'Administration' } },
-    { key: 'geoanthropology-department', title: { uz: "Geoantropologiya bo'limi", en: 'Geoanthropology Department' } },
-    { key: 'archaeological-anthropology-department', title: { uz: "Arxeologik antropologiya bo'limi", en: 'Archaeological Anthropology Department' } },
-    { key: 'historical-anthropology-department', title: { uz: "Tarixiy antropologiya bo'limi", en: 'Historical Anthropology Department' } },
-    { key: 'socio-cultural-anthropology-department', title: { uz: "Ijtimoiy-madaniy antropologiya bo'limi", en: 'Socio-Cultural Anthropology Department' } },
-    { key: 'archaeological-geophysics-department', title: { uz: "Arxeologik geofizika bo'limi", en: 'Archaeological Geophysics Department' } },
-];
 
 // Имя — ссылка на личную страницу, если админ её прикрепил. Страницы нашего
 // сайта приходят путём без языка ("/administration/..."), язык добавляем
